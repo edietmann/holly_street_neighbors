@@ -158,6 +158,49 @@
       cursor: pointer;
       user-select: none;
     }
+
+    /* Arrows */
+    .lightbox .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #fff;
+      font-size: 3rem;
+      cursor: pointer;
+      user-select: none;
+      padding: 0 20px;
+      transition: opacity 0.2s;
+    }
+
+    .lightbox .arrow:hover {
+      opacity: 0.6;
+    }
+
+    .lightbox .prev { left: 20px; }
+    .lightbox .next { right: 20px; }
+
+    /* Dots */
+    .lightbox .dots {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+    }
+
+    .lightbox .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .lightbox .dot.active {
+      background: #fff;
+    }
   </style>
 </head>
 <body>
@@ -242,16 +285,47 @@
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox">
     <span class="close" id="closeBtn">&times;</span>
+    <span class="arrow prev" id="prevBtn">&#10094;</span>
     <img src="" alt="Enlarged photo" id="lightbox-img">
+    <span class="arrow next" id="nextBtn">&#10095;</span>
+    <div class="dots" id="dots"></div>
   </div>
 
   <script>
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const closeBtn = document.getElementById('closeBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const dotsContainer = document.getElementById('dots');
 
     let currentPhotos = [];
     let currentIndex = 0;
+
+    // Show the current photo and update the dots
+    function showPhoto() {
+      lightboxImg.src = currentPhotos[currentIndex];
+
+      // Rebuild the dots
+      dotsContainer.innerHTML = '';
+      currentPhotos.forEach((photo, i) => {
+        const dot = document.createElement('span');
+        dot.classList.add('dot');
+        if (i === currentIndex) dot.classList.add('active');
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          currentIndex = i;
+          showPhoto();
+        });
+        dotsContainer.appendChild(dot);
+      });
+
+      // Hide arrows & dots if there's only one photo
+      const multiple = currentPhotos.length > 1;
+      prevBtn.style.display = multiple ? 'block' : 'none';
+      nextBtn.style.display = multiple ? 'block' : 'none';
+      dotsContainer.style.display = multiple ? 'flex' : 'none';
+    }
 
     // Open lightbox when any cat photo is clicked
     document.querySelectorAll('.cat-card img').forEach(img => {
@@ -259,22 +333,39 @@
         const photoData = img.getAttribute('data-photos');
         currentPhotos = photoData ? photoData.split(',') : [img.src];
         currentIndex = 0;
-        lightboxImg.src = currentPhotos[currentIndex];
+        showPhoto();
         lightbox.classList.add('active');
       });
     });
 
-    // Click the big image to go to the next photo
-    lightboxImg.addEventListener('click', (e) => {
+    // Next / Previous arrows
+    nextBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       currentIndex = (currentIndex + 1) % currentPhotos.length;
-      lightboxImg.src = currentPhotos[currentIndex];
+      showPhoto();
     });
+
+    prevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      currentIndex = (currentIndex - 1 + currentPhotos.length) % currentPhotos.length;
+      showPhoto();
+    });
+
+    // Stop clicks on the image from closing the box
+    lightboxImg.addEventListener('click', (e) => e.stopPropagation());
 
     // Close when clicking the X or the dark background
     closeBtn.addEventListener('click', () => lightbox.classList.remove('active'));
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) lightbox.classList.remove('active');
+    });
+
+    // Keyboard controls
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('active')) return;
+      if (e.key === 'ArrowRight') nextBtn.click();
+      if (e.key === 'ArrowLeft') prevBtn.click();
+      if (e.key === 'Escape') closeBtn.click();
     });
   </script>
 
