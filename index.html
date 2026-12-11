@@ -173,258 +173,11 @@
     <div class="cat-grid">
 
       <div class="cat-card">
-      <img src="luna.jpeg" alt="Luna the cat"
-           data-photos="luna.jpeg,luna2.jpeg">
-      <h3>Luna</h3>
-      <p>She is a big cuddle bug who will chase you down the street just to get a snuggle.</p>
-    </div>
-
-      <div class="cat-card">
-        <img src="backup.jpeg" alt="Cat photo">
-        <h3>Name Here</h3>
-        <p>Add a little bio here!</p>
+        <img src="luna.jpeg" alt="Luna the cat"
+             data-photos="luna.jpeg,luna2.jpeg">
+        <h3>Luna</h3>
+        <p>She is a big cuddle bug who will chase you down the street just to get a snuggle.</p>
       </div>
-
-      <div class="cat-card">
-        <img src="backup.jpeg" alt="Cat photo">
-        <h3>Name Here</h3>
-        <p>Add a little bio here!</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Indoor Neighbors Section -->
-  <section>
-    <h2>Indoor Neighbors</h2>
-    <div class="cat-grid">
-
-      <div class="cat-card">
-        <img src="diamond.jpeg" alt="Diamond the cat">
-        <h3>Diamond</h3>
-        <p>She is a sassy presence that makes her self known to everyone indoors and outdoors.</p>
-      </div>
-
-      <div class="cat-card">
-        <img src="backup.jpeg" alt="Cat photo">
-        <h3>Name Here</h3>
-        <p>Add a little bio here!</p>
-      </div>
-
-      <div class="cat-card">
-        <img src="backup.jpeg" alt="Cat photo">
-        <h3>Name Here</h3>
-        <p>Add a little bio here!</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- How to Help Section -->
-  <section>
-    <h2>How You Can Help</h2>
-    <div class="help-box">
-      <p>Our neighbors rely on the kindness of the community. Here are some ways you can lend a paw:</p>
-      <ul>
-        <li><strong>🍲 Donate Food:</strong> Dry or wet cat food is always appreciated for our outdoor friends.</li>
-        <li><strong>🏠 Foster or Adopt:</strong> Some of our indoor neighbors are looking for forever homes!</li>
-        <li><strong>💊 Vet Fund:</strong> Help cover check-ups, vaccines, and spay/neuter costs.</li>
-        <li><strong>🧣 Winter Shelters:</strong> Donate blankets or help build cozy outdoor shelters.</li>
-        <li><strong>📣 Spread the Word:</strong> Share this page with fellow animal lovers!</li>
-      </ul>
-    </div>
-  </section>
-
-  <footer>
-    <p>Made with ♥ for the neighbors of Holly Street, Philadelphia, PA 19104</p>
-  </footer>
-
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox">
-    <span class="close" id="closeBtn">&times;</span>
-    <img src="" alt="Enlarged photo" id="lightbox-img">
-  </div>
-
-  <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Holly Street Neighbors</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Segoe UI', Georgia, serif;
-      background-color: #e9ede2;
-      color: #2e3a2a;
-      line-height: 1.6;
-    }
-
-    /* Header */
-    header {
-      background-color: #5f7152;
-      color: #fff;
-      text-align: center;
-      padding: 50px 20px;
-    }
-
-    header h1 {
-      font-size: 2.2rem;
-      margin-bottom: 10px;
-    }
-
-    header p {
-      font-size: 1.1rem;
-      opacity: 0.95;
-    }
-
-    /* Sections */
-    section {
-      max-width: 1000px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
-
-    section h2 {
-      font-size: 1.8rem;
-      color: #45543a;
-      border-bottom: 3px solid #8a9d78;
-      padding-bottom: 8px;
-      margin-bottom: 25px;
-    }
-
-    /* Cat grid */
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 25px;
-    }
-
-    .cat-card {
-      background: #fff;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 2px 10px rgba(69, 84, 58, 0.2);
-      text-align: center;
-      transition: transform 0.2s;
-    }
-
-    .cat-card:hover {
-      transform: translateY(-5px);
-    }
-
-    .cat-card img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-      cursor: pointer;
-    }
-
-    .cat-card h3 {
-      padding: 15px 15px 5px;
-      color: #45543a;
-    }
-
-    /* Bio text */
-    .cat-card p {
-      padding: 0 15px 15px;
-      font-size: 0.9rem;
-      color: #555;
-    }
-
-    /* How to Help section */
-    .help-box {
-      background: #fff;
-      border-radius: 12px;
-      padding: 25px;
-      box-shadow: 0 2px 10px rgba(69, 84, 58, 0.2);
-    }
-
-    .help-box ul {
-      list-style: none;
-      margin-top: 10px;
-    }
-
-    .help-box li {
-      padding: 10px 0;
-      border-bottom: 1px solid #e9ede2;
-    }
-
-    .help-box li:last-child {
-      border-bottom: none;
-    }
-
-    .help-box strong {
-      color: #45543a;
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 30px;
-      color: #6b7a5e;
-      font-size: 0.9rem;
-    }
-
-    /* Lightbox / Modal */
-    .lightbox {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.8);
-      justify-content: center;
-      align-items: center;
-      z-index: 1000;
-    }
-
-    .lightbox.active {
-      display: flex;
-    }
-
-    .lightbox img {
-      max-width: 85%;
-      max-height: 85%;
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-    }
-
-    .lightbox .close {
-      position: absolute;
-      top: 20px;
-      right: 35px;
-      color: #fff;
-      font-size: 3rem;
-      cursor: pointer;
-      user-select: none;
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <h1>The Neighbors of Holly Street</h1>
-    <p>Hello! Meow! Woof! Come meet our non-human neighbors!</p>
-  </header>
-
-  <!-- Outdoor Neighbors Section -->
-  <section>
-    <h2>Outdoor Neighbors</h2>
-    <div class="cat-grid">
-
-      <div class="cat-card">
-      <img src="luna.jpeg" alt="Luna the cat"
-           data-photos="luna.jpeg,luna2.jpeg">
-      <h3>Luna</h3>
-      <p>She is a big cuddle bug who will chase you down the street just to get a snuggle.</p>
-    </div>
 
       <div class="cat-card">
         <img src="backup.jpeg" alt="Cat photo">
@@ -497,12 +250,25 @@
     const lightboxImg = document.getElementById('lightbox-img');
     const closeBtn = document.getElementById('closeBtn');
 
+    let currentPhotos = [];
+    let currentIndex = 0;
+
     // Open lightbox when any cat photo is clicked
     document.querySelectorAll('.cat-card img').forEach(img => {
       img.addEventListener('click', () => {
-        lightboxImg.src = img.src;
+        const photoData = img.getAttribute('data-photos');
+        currentPhotos = photoData ? photoData.split(',') : [img.src];
+        currentIndex = 0;
+        lightboxImg.src = currentPhotos[currentIndex];
         lightbox.classList.add('active');
       });
+    });
+
+    // Click the big image to go to the next photo
+    lightboxImg.addEventListener('click', (e) => {
+      e.stopPropagation();
+      currentIndex = (currentIndex + 1) % currentPhotos.length;
+      lightboxImg.src = currentPhotos[currentIndex];
     });
 
     // Close when clicking the X or the dark background
@@ -511,10 +277,6 @@
       if (e.target === lightbox) lightbox.classList.remove('active');
     });
   </script>
-
-</body>
-</html>
-
 
 </body>
 </html>
