@@ -230,12 +230,15 @@
       gap: 25px;
     }
 
-    .box-flex img {
+    .box-flex .box-photo {
       width: 250px;
       height: 250px;
-      object-fit: cover;
       border-radius: 12px;
       flex-shrink: 0;
+      background-size: cover;
+      background-position: center;
+      background-blend-mode: multiply;
+      background-color: rgba(95, 113, 82, 0.6);
     }
 
     .box-flex .box-text {
@@ -247,7 +250,7 @@
       .box-flex {
         flex-direction: column;
       }
-      .box-flex img {
+      .box-flex .box-photo {
         width: 100%;
         height: 200px;
       }
@@ -321,15 +324,9 @@
       </div>
 
       <div class="cat-card">
-        <img src="backup.jpeg" alt="Cat photo">
+        <img src="backup.jpeg" alt="pet photo">
         <h3>Name Here</h3>
-        <p>Your cat here!</p>
-      </div>
-
-      <div class="cat-card">
-        <img src="backup.jpeg" alt="Cat photo">
-        <h3>Name Here</h3>
-        <p>Your cat here!</p>
+        <p>Your pet here!</p>
       </div>
 
     </div>
@@ -344,7 +341,7 @@
         <p style="margin-top: 15px;">Send us a photo or three, their name, and a little bio, and we'll add them to the Holly Street family.</p>
         <a href="mailto:femaledean7@gmail.com?subject=Add My Pet to Holly Street Neighbors" class="email-btn">Email Us</a>
       </div>
-      <img src="picture.jpeg" alt="A friendly neighborhood cat">
+      <div class="box-photo" style="background-image: url('picture.jpeg');"></div>
     </div>
   </section>
   
@@ -352,7 +349,7 @@
   <section>
     <h2>How You Can Help</h2>
     <div class="help-box box-flex">
-      <img src="eating.jpeg" alt="A cat being cared for">
+      <div class="box-photo" style="background-image: url('eating.jpeg');"></div>
       <div class="box-text">
         <p>Our neighbors rely on the kindness of the community. Here are some ways you can lend a paw:</p>
         <ul>
