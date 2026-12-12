@@ -222,6 +222,36 @@
       background-color: #45543a;
       transform: translateY(-2px);
     }
+
+    /* Box with a side photo */
+    .box-flex {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .box-flex img {
+      width: 250px;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    .box-flex .box-text {
+      flex: 1;
+    }
+
+    /* Stack them on small screens */
+    @media (max-width: 700px) {
+      .box-flex {
+        flex-direction: column;
+      }
+      .box-flex img {
+        width: 100%;
+        height: 200px;
+      }
+    }
     
   </style>
 </head>
@@ -308,26 +338,32 @@
   <!-- Add Your Pet Section -->
   <section>
     <h2>Add Your Neighbor!</h2>
-    <div class="help-box">
-      <p>Do you have a non-human neighbor who belongs on this page? We'd love to feature them!</p>
-      <p style="margin-top: 15px;">Send us a photo or three, their name, and a little bio, and we'll add them to the Holly Street family.</p>
-      <a href="mailto:femaledean7@gmail.com?subject=Add My Pet to Holly Street Neighbors" class="email-btn">Email Us</a>
+    <div class="help-box box-flex">
+      <div class="box-text">
+        <p>Do you have a non-human neighbor who belongs on this page? We'd love to feature them!</p>
+        <p style="margin-top: 15px;">Send us a photo or three, their name, and a little bio, and we'll add them to the Holly Street family.</p>
+        <a href="mailto:femaledean7@gmail.com?subject=Add My Pet to Holly Street Neighbors" class="email-btn">Email Us</a>
+      </div>
+      <img src="picture.jpeg" alt="A friendly neighborhood cat">
     </div>
   </section>
   
   <!-- How to Help Section -->
   <section>
     <h2>How You Can Help</h2>
-    <div class="help-box">
-      <p>Our neighbors rely on the kindness of the community. Here are some ways you can lend a paw:</p>
-      <ul>
-        <li><strong>Donate Food:</strong> Dry or wet cat food is always appreciated.</li>
-        <li><strong>Vet Care:</strong> Help get our outdoor neighbors check-ups, vaccines, and spay/neuter procedures.</li>
-        <li><strong>Winter Shelters:</strong> Donate blankets or help build outdoor shelters.</li>
-        <li><strong>Spread the Word:</strong> Share this page with our human neighbors!</li>
-      </ul>
-      <p style="margin-top: 15px;">Want to help? Reach out and let us know!</p>
-      <a href="mailto:femaledean7@gmail.com?subject=I Want to Help the Holly Street Neighbors" class="email-btn">Email Us</a>
+    <div class="help-box box-flex">
+      <img src="eating.jpeg" alt="A cat being cared for">
+      <div class="box-text">
+        <p>Our neighbors rely on the kindness of the community. Here are some ways you can lend a paw:</p>
+        <ul>
+          <li><strong>Donate Food:</strong> Dry or wet cat food is always appreciated.</li>
+          <li><strong>Vet Care:</strong> Help get our outdoor neighbors check-ups, vaccines, and spay/neuter procedures.</li>
+          <li><strong>Winter Shelters:</strong> Donate blankets or help build outdoor shelters.</li>
+          <li><strong>Spread the Word:</strong> Share this page with our human neighbors!</li>
+        </ul>
+        <p style="margin-top: 15px;">Want to help? Reach out and let us know!</p>
+        <a href="mailto:femaledean7@gmail.com?subject=I Want to Help the Holly Street Neighbors" class="email-btn">Email Us</a>
+      </div>
     </div>
   </section>
 
